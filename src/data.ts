@@ -205,12 +205,12 @@ export const ways = [
 ];
 
 export const firstIssues = [
-  { n: 167, title: "App icon from the logomark", labels: "android · design" },
+  { n: 167, title: "App icon from the logomark", labels: "android, design" },
   { n: 140, title: "Page numbers, headers and footers on export", labels: "export" },
   { n: 132, title: "Home-screen shortcuts and a Quick Settings tile", labels: "android" },
-  { n: 120, title: "ID number validators: Aadhaar, PAN, IFSC, phone and email", labels: "ocr · privacy" },
+  { n: 120, title: "ID number validators: Aadhaar, PAN, IFSC, phone and email", labels: "ocr, privacy" },
   { n: 111, title: "Normalise Bengali and Devanagari digits in search and exports", labels: "ocr" },
-  { n: 44, title: "fastlane metadata and F-Droid submission", labels: "infra · docs" },
+  { n: 44, title: "fastlane metadata and F-Droid submission", labels: "infra, docs" },
 ];
 
 export const footerColumns = [
