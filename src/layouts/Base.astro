@@ -19,14 +19,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#f5f6fa" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <Font cssVariable="--font-inter" preload={[{ weight: "400" }, { weight: "700" }]} />
-    <Font cssVariable="--font-source-serif" preload={[{ weight: "600" }]} />
-    <Font cssVariable="--font-jetbrains-mono" />
+    <Font cssVariable="--font-roboto" preload={[{ weight: "400" }, { weight: "700" }]} />
+    <Font cssVariable="--font-roboto-mono" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

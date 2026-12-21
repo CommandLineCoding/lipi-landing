@@ -13,7 +13,7 @@ pnpm check      # type check
 pnpm build      # writes dist/
 ```
 
-Fonts (Inter and JetBrains Mono) are fetched from Fontsource at build time and served from the site itself, so the built page makes no third-party requests.
+Fonts (Roboto and Roboto Mono) are fetched from Fontsource at build time and served from the site itself, so the built page makes no third-party requests.
 
 ## Where things are
 
