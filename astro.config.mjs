@@ -1,6 +1,7 @@
 import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+  site: "https://lipi.commandlinecoding.in",
   output: "static",
   build: { inlineStylesheets: "auto" },
   fonts: [

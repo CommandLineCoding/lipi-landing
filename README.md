@@ -39,4 +39,4 @@ gh secret set CLOUDFLARE_API_TOKEN
 gh secret set CLOUDFLARE_ACCOUNT_ID
 ```
 
-The API token needs the "Edit Cloudflare Workers" template permissions. The custom domain is added in the Cloudflare dashboard under the Worker's Domains & Routes, or as a `routes` entry in `wrangler.jsonc`.
+The API token needs the "Edit Cloudflare Workers" template permissions, plus Zone read and Workers Routes edit on the `commandlinecoding.in` zone. The site is served at `lipi.commandlinecoding.in` through the custom domain entry in `wrangler.jsonc`.
