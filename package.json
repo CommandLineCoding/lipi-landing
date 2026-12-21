@@ -19,7 +19,7 @@
   "devDependencies": {
     "@astrojs/check": "latest",
     "typescript": "^5.9.0",
-    "wrangler": "^4.176.2"
+    "wrangler": "4.175.0"
   },
   "packageManager": "pnpm@12.9.0"
 }
