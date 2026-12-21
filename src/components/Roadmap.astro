@@ -1,0 +1,239 @@
+---
+import { milestones, remaining, decisions, issue, REPO } from "../data";
+---
+
+<section class="section" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="roadmap-title">Roadmap</h2>
+      <p class="lede">Dates are targets for planning, reviewed at every release.</p>
+    </div>
+
+    <ol class="milestones">
+      {
+        milestones.map((m) => (
+          <li class="milestone">
+            <span class="ver mono">{m.version}</span>
+            <h3 class="title">{m.title}</h3>
+            <p class="body">{m.body}</p>
+            <span class="date mono">{m.date}</span>
+            <span class="status">
+              {m.status === "in-progress" && <span class="pill pill-warning">In progress</span>}
+              {m.status === "next" && <span class="pill pill-primary">Next</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="before">
+      <div class="left">
+        <h3 class="sub">Left before v0.1.0, in this order</h3>
+        <ul class="items">
+          {
+            remaining.map((r) => (
+              <li class="item">
+                <span class="refs mono">
+                  {r.refs
+                    ? r.refs.map((x, i) => (
+                        <>
+                          {i > 0 && " "}
+                          <a href={issue(x.n)}>{x.label}</a>
+                        </>
+                      ))
+                    : "·"}
+                </span>
+                <span class="what">{r.text}</span>
+                <span class="state">
+                  {r.state === "open" && <span class="mono open">open</span>}
+                  {r.state === "code merged" && <span class="pill pill-primary">code merged</span>}
+                  {r.state === "done" && <span class="pill pill-success">done</span>}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="right">
+        <h3 class="sub">Open decisions</h3>
+        {
+          decisions.map((d) => (
+            <article class="decision">
+              <a class="mono num" href={issue(d.n)}>#{d.n}</a>
+              <h4>{d.title}</h4>
+              <p>{d.body}</p>
+            </article>
+          ))
+        }
+        <p class="help">Your view helps. Comment on the issue.</p>
+      </div>
+    </div>
+
+    <p class="full">
+      <a class="text-link" href={`${REPO}/blob/main/docs/ROADMAP.md`}>
+        Full roadmap and exit criteria in docs/ROADMAP.md ↗
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .milestones {
+    border-top: 1px solid var(--outline);
+    margin-bottom: 48px;
+  }
+  .milestone {
+    display: grid;
+    grid-template-columns: 90px 250px minmax(0, 1fr) 90px 110px;
+    column-gap: 32px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--outline);
+  }
+  .ver {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 26px;
+  }
+  .title {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+  }
+  .body {
+    color: var(--text-muted);
+    line-height: 25px;
+  }
+  .date {
+    font-size: 14px;
+    line-height: 26px;
+    color: var(--text-muted);
+  }
+  .status {
+    display: flex;
+    min-height: 10px;
+  }
+
+  .before {
+    display: flex;
+    gap: 56px;
+    align-items: flex-start;
+  }
+  .left {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .right {
+    flex: none;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sub {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .left .sub {
+    margin-bottom: 14px;
+  }
+  .items {
+    border-bottom: 1px solid transparent;
+  }
+  .item {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    column-gap: 16px;
+    align-items: start;
+    padding: 12px 0;
+    border-top: 1px solid var(--outline);
+  }
+  .refs {
+    font-size: 13px;
+    line-height: 22px;
+    color: var(--text-muted);
+  }
+  .refs a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .what {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .open {
+    font-size: 12px;
+    line-height: 22px;
+    color: var(--text-muted);
+  }
+  .decision {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+  }
+  .num {
+    align-self: flex-start;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--primary);
+  }
+  .num:hover {
+    text-decoration: underline;
+  }
+  h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .decision p {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-muted);
+  }
+  .help {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .full {
+    margin-top: 48px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 1100px) {
+    .milestone {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "ver date status"
+        "title title title"
+        "body body body";
+      column-gap: 14px;
+      row-gap: 4px;
+      padding: 18px 0;
+    }
+    .ver { grid-area: ver; }
+    .date { grid-area: date; line-height: 26px; }
+    .status { grid-area: status; }
+    .title { grid-area: title; }
+    .body { grid-area: body; }
+    .before {
+      flex-direction: column;
+      gap: 40px;
+      align-items: stretch;
+    }
+    .right {
+      width: 100%;
+    }
+  }
+  @media (max-width: 640px) {
+    .item {
+      grid-template-columns: 72px minmax(0, 1fr) auto;
+      column-gap: 12px;
+    }
+  }
+</style>

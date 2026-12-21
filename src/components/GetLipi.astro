@@ -1,0 +1,92 @@
+---
+import Terminal from "./Terminal.astro";
+import { buildDemo, REPO } from "../data";
+---
+
+<section class="section band" id="get-lipi" aria-labelledby="get-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="get-title">Try it today on Linux. The app comes next.</h2>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="head">
+          <span class="mono label">Android</span>
+          <span class="pill pill-warning">In development</span>
+        </div>
+        <h3>The app, v0.1.0</h3>
+        <p>
+          Planned for December 2026. It will come as a signed APK, with an F-Droid
+          listing being prepared. Until then, developers can build it from android/
+          with Gradle.
+        </p>
+        <div class="action">
+          <a class="btn" href={`${REPO}/releases`}>Watch releases on GitHub ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="head">
+          <span class="mono label">Linux</span>
+          <span class="pill pill-success">v0.0.1 · out now</span>
+        </div>
+        <h3>Core library and lipi-cli</h3>
+        <p>You need CMake 3.20 or newer and a C++17 compiler.</p>
+        <Terminal title="build from source" lines={buildDemo} />
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .card {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px;
+    background: var(--background);
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .label {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  h3 {
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .card p {
+    color: var(--text-muted);
+    line-height: 25px;
+  }
+  @media (max-width: 900px) {
+    .cards {
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 640px) {
+    .card {
+      padding: 22px 20px;
+    }
+    .action,
+    .action .btn {
+      width: 100%;
+    }
+  }
+</style>

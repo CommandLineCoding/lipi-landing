@@ -1,0 +1,69 @@
+---
+import { goals } from "../data";
+---
+
+<section class="section band" id="goals" aria-labelledby="goals-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="goals-title">Goals</h2>
+      <p class="lede">
+        What the project is working towards, taken from docs/ROADMAP.md and the F-Droid
+        description.
+      </p>
+    </div>
+    <ol class="list">
+      {
+        goals.map((g) => (
+          <li class="goal">
+            <span class="when mono">{g.when}</span>
+            <div>
+              <h3>{g.title}</h3>
+              <p>{g.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .list {
+    max-width: 980px;
+    border-top: 1px solid var(--outline);
+  }
+  .goal {
+    display: flex;
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--outline);
+  }
+  .when {
+    flex: none;
+    width: 80px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 26px;
+    color: var(--primary);
+  }
+  h3 {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .goal p {
+    color: var(--text-muted);
+    line-height: 25px;
+  }
+  @media (max-width: 640px) {
+    .goal {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .when {
+      width: auto;
+      line-height: 22px;
+    }
+  }
+</style>
