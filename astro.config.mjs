@@ -14,6 +14,15 @@ export default defineConfig({
       fallbacks: ["system-ui", "sans-serif"],
     },
     {
+      name: "Source Serif 4",
+      cssVariable: "--font-source-serif",
+      provider: fontProviders.fontsource(),
+      weights: [600],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["Georgia", "serif"],
+    },
+    {
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
       provider: fontProviders.fontsource(),

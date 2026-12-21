@@ -14,7 +14,7 @@ import { navLinks, REPO } from "../data";
       {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
     <div class="nav-actions">
-      <a class="btn nav-github" href={REPO}>GitHub ↗</a>
+      <a class="nav-github" href={REPO}>GitHub</a>
       <button
         class="nav-toggle"
         type="button"
@@ -37,7 +37,6 @@ import { navLinks, REPO } from "../data";
 
 <style>
   .nav {
-    background: var(--background);
     border-bottom: 1px solid var(--outline);
   }
   .nav-bar {
@@ -53,9 +52,9 @@ import { navLinks, REPO } from "../data";
     gap: 10px;
   }
   .brand-name {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
   }
   .brand-by {
     font-size: 13px;
@@ -68,8 +67,15 @@ import { navLinks, REPO } from "../data";
     font-weight: 500;
     color: var(--text-muted);
   }
-  .nav-links a:hover {
+  .nav-links a:hover,
+  .nav-github:hover {
     color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .nav-github {
+    font-size: 15px;
+    font-weight: 600;
   }
   .nav-actions {
     display: flex;
@@ -105,15 +111,6 @@ import { navLinks, REPO } from "../data";
     }
     .nav-toggle {
       display: block;
-    }
-    .nav-github {
-      padding: 8px 4px;
-      border: 0;
-      background: none;
-      font-size: 15px;
-    }
-    .nav-github:hover {
-      background: none;
     }
   }
   @media (max-width: 640px) {

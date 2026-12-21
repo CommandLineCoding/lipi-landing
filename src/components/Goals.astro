@@ -2,9 +2,9 @@
 import { goals } from "../data";
 ---
 
-<section class="section band" id="goals" aria-labelledby="goals-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section paper" id="goals" aria-labelledby="goals-title">
+  <div class="wrap split">
+    <div class="split-head">
       <h2 class="h2" id="goals-title">Goals</h2>
       <p class="lede">
         What the project is working towards, taken from docs/ROADMAP.md and the F-Droid
@@ -29,8 +29,7 @@ import { goals } from "../data";
 
 <style>
   .list {
-    max-width: 980px;
-    border-top: 1px solid var(--outline);
+    border-top: 1px solid var(--text);
   }
   .goal {
     display: flex;
@@ -40,11 +39,11 @@ import { goals } from "../data";
   }
   .when {
     flex: none;
-    width: 80px;
+    width: 72px;
     font-size: 14px;
     font-weight: 500;
     line-height: 26px;
-    color: var(--primary);
+    color: var(--link);
   }
   h3 {
     font-size: 18px;
@@ -55,6 +54,7 @@ import { goals } from "../data";
   .goal p {
     color: var(--text-muted);
     line-height: 25px;
+    max-width: 64ch;
   }
   @media (max-width: 640px) {
     .goal {

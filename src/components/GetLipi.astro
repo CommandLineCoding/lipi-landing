@@ -3,15 +3,15 @@ import Terminal from "./Terminal.astro";
 import { buildDemo, REPO } from "../data";
 ---
 
-<section class="section band" id="get-lipi" aria-labelledby="get-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section" id="get-lipi" aria-labelledby="get-title">
+  <div class="wrap split">
+    <div class="split-head">
       <h2 class="h2" id="get-title">Try it today on Linux. The app comes next.</h2>
     </div>
-    <div class="cards">
-      <article class="card">
+    <div class="cols">
+      <article class="col">
         <div class="head">
-          <span class="mono label">Android</span>
+          <span class="label">Android</span>
           <span class="pill pill-warning">In development</span>
         </div>
         <h3>The app, v0.1.0</h3>
@@ -20,13 +20,11 @@ import { buildDemo, REPO } from "../data";
           listing being prepared. Until then, developers can build it from android/
           with Gradle.
         </p>
-        <div class="action">
-          <a class="btn" href={`${REPO}/releases`}>Watch releases on GitHub ↗</a>
-        </div>
+        <a class="u" href={`${REPO}/releases`}>Watch releases on GitHub</a>
       </article>
-      <article class="card">
+      <article class="col">
         <div class="head">
-          <span class="mono label">Linux</span>
+          <span class="label">Linux</span>
           <span class="pill pill-success">v0.0.1, out now</span>
         </div>
         <h3>Core library and lipi-cli</h3>
@@ -38,22 +36,21 @@ import { buildDemo, REPO } from "../data";
 </section>
 
 <style>
-  .cards {
-    display: flex;
-    gap: 24px;
-    align-items: stretch;
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+    border-top: 1px solid var(--text);
   }
-  .card {
-    flex: 1 1 0;
-    min-width: 0;
+  .col {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
-    padding: 28px;
-    background: var(--background);
-    border: 1px solid var(--outline);
-    border-radius: 16px;
+    gap: 14px;
+    padding: 24px 32px 0 0;
+  }
+  .col + .col {
+    padding: 24px 0 0 32px;
+    border-left: 1px solid var(--outline);
   }
   .head {
     display: flex;
@@ -62,31 +59,31 @@ import { buildDemo, REPO } from "../data";
     width: 100%;
   }
   .label {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-muted);
   }
   h3 {
-    font-size: 22px;
-    line-height: 1.2;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    line-height: 30px;
     font-weight: 600;
-    letter-spacing: -0.01em;
   }
-  .card p {
+  .col p {
     color: var(--text-muted);
     line-height: 25px;
   }
-  @media (max-width: 900px) {
-    .cards {
-      flex-direction: column;
+  @media (max-width: 800px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
     }
-  }
-  @media (max-width: 640px) {
-    .card {
-      padding: 22px 20px;
+    .col,
+    .col + .col {
+      padding: 24px 0 0;
+      border-left: 0;
     }
-    .action,
-    .action .btn {
-      width: 100%;
+    .col + .col {
+      margin-top: 32px;
+      border-top: 1px solid var(--outline);
     }
   }
 </style>

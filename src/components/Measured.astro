@@ -2,51 +2,48 @@
 import { measurements } from "../data";
 ---
 
-<section class="section band" id="measured" aria-labelledby="measured-title">
-  <div class="wrap">
-    <div class="section-head">
+<section class="section paper" id="measured" aria-labelledby="measured-title">
+  <div class="wrap split">
+    <div class="split-head">
       <h2 class="h2" id="measured-title">What the page detector scores today</h2>
       <p class="lede">
         Page detection was tested on photos it never saw in training. Real photos are
         still the weak spot: 22% of real test pages fall below an overlap of 0.90.
       </p>
     </div>
-    <dl class="rows">
-      {
-        measurements.map((m) => (
-          <div class="row">
-            <dt>{m.label}</dt>
-            <dd class="mono">{m.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <p class="source mono">
-      Source: models/page-net/MODEL_CARD.md and the on-device report for one phone (SM-G781B).
-    </p>
+    <div>
+      <dl class="rows">
+        {
+          measurements.map((m) => (
+            <div class="row">
+              <dt>{m.label}</dt>
+              <dd class="mono">{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="source">
+        Source: models/page-net/MODEL_CARD.md and the on-device report for one phone (SM-G781B).
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
-  .rows,
-  .source {
-    max-width: 780px;
-  }
   .rows {
-    border-top: 1px solid var(--outline);
+    border-top: 1px solid var(--text);
     margin: 0;
   }
   .row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 24px;
-    padding: 16px 0;
+    padding: 18px 0;
     border-bottom: 1px solid var(--outline);
   }
   dt {
     flex: 1;
     min-width: 0;
-    color: var(--text-muted);
     line-height: 24px;
   }
   dd {
@@ -56,9 +53,9 @@ import { measurements } from "../data";
     white-space: nowrap;
   }
   .source {
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 18px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 19px;
     color: var(--text-muted);
   }
   @media (max-width: 640px) {

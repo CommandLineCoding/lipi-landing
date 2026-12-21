@@ -3,31 +3,31 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
 ---
 
 <section class="section" id="roadmap" aria-labelledby="roadmap-title">
-  <div class="wrap">
-    <div class="section-head">
+  <div class="wrap split">
+    <div class="split-head">
       <h2 class="h2" id="roadmap-title">Roadmap</h2>
       <p class="lede">Dates are targets for planning, reviewed at every release.</p>
     </div>
 
-    <ol class="milestones">
-      {
-        milestones.map((m) => (
-          <li class="milestone">
-            <span class="ver mono">{m.version}</span>
-            <h3 class="title">{m.title}</h3>
-            <p class="body">{m.body}</p>
-            <span class="date mono">{m.date}</span>
-            <span class="status">
-              {m.status === "in-progress" && <span class="pill pill-warning">In progress</span>}
-              {m.status === "next" && <span class="pill pill-primary">Next</span>}
-            </span>
-          </li>
-        ))
-      }
-    </ol>
+    <div class="body">
+      <ol class="milestones">
+        {
+          milestones.map((m) => (
+            <li class="milestone">
+              <span class="ver mono">{m.version}</span>
+              <h3 class="title">{m.title}</h3>
+              <p class="text">{m.body}</p>
+              <span class="date mono">{m.date}</span>
+              <span class="status">
+                {m.status === "in-progress" && <span class="pill pill-warning">In progress</span>}
+                {m.status === "next" && <span class="pill pill-primary">Next</span>}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
 
-    <div class="before">
-      <div class="left">
+      <div>
         <h3 class="sub">Left before v0.1.0, in this order</h3>
         <ul class="items">
           {
@@ -45,7 +45,7 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
                 </span>
                 <span class="what">{r.text}</span>
                 <span class="state">
-                  {r.state === "open" && <span class="mono open">open</span>}
+                  {r.state === "open" && <span class="open">open</span>}
                   {r.state === "code merged" && <span class="pill pill-primary">code merged</span>}
                   {r.state === "done" && <span class="pill pill-success">done</span>}
                 </span>
@@ -54,40 +54,49 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
           }
         </ul>
       </div>
-      <div class="right">
+
+      <div>
         <h3 class="sub">Open decisions</h3>
-        {
-          decisions.map((d) => (
-            <article class="decision">
-              <a class="mono num" href={issue(d.n)}>#{d.n}</a>
-              <h4>{d.title}</h4>
-              <p>{d.body}</p>
-            </article>
-          ))
-        }
+        <ul class="decisions">
+          {
+            decisions.map((d) => (
+              <li class="decision">
+                <a class="num mono" href={issue(d.n)}>#{d.n}</a>
+                <div>
+                  <h4>{d.title}</h4>
+                  <p>{d.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
         <p class="help">Your view helps. Comment on the issue.</p>
       </div>
-    </div>
 
-    <p class="full">
-      <a class="text-link" href={`${REPO}/blob/main/docs/ROADMAP.md`}>
-        Full roadmap and exit criteria in docs/ROADMAP.md ↗
-      </a>
-    </p>
+      <p class="full">
+        <a class="text-link" href={`${REPO}/blob/main/docs/ROADMAP.md`}>
+          Full roadmap and exit criteria in docs/ROADMAP.md
+        </a>
+      </p>
+    </div>
   </div>
 </section>
 
 <style>
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
   .milestones {
-    border-top: 1px solid var(--outline);
-    margin-bottom: 48px;
+    border-top: 1px solid var(--text);
   }
   .milestone {
     display: grid;
-    grid-template-columns: 90px 250px minmax(0, 1fr) 90px 110px;
-    column-gap: 32px;
+    grid-template-columns: 70px 190px minmax(0, 1fr) 78px 104px;
+    column-gap: 24px;
     align-items: start;
-    padding: 22px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--outline);
   }
   .ver {
@@ -96,58 +105,41 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
     line-height: 26px;
   }
   .title {
-    font-size: 18px;
+    font-size: 17px;
     line-height: 26px;
     font-weight: 600;
   }
-  .body {
+  .text {
     color: var(--text-muted);
     line-height: 25px;
   }
   .date {
-    font-size: 14px;
+    font-size: 13px;
     line-height: 26px;
     color: var(--text-muted);
   }
   .status {
     display: flex;
-    min-height: 10px;
-  }
-
-  .before {
-    display: flex;
-    gap: 56px;
-    align-items: flex-start;
-  }
-  .left {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-  .right {
-    flex: none;
-    width: 400px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    min-height: 26px;
+    align-items: center;
   }
   .sub {
-    font-size: 18px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    line-height: 28px;
     font-weight: 600;
-    line-height: 1.3;
-  }
-  .left .sub {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .items {
-    border-bottom: 1px solid transparent;
+    border-top: 1px solid var(--text);
   }
   .item {
     display: grid;
     grid-template-columns: 120px minmax(0, 1fr) auto;
     column-gap: 16px;
     align-items: start;
-    padding: 12px 0;
-    border-top: 1px solid var(--outline);
+    padding: 11px 0;
+    border-bottom: 1px solid var(--outline);
   }
   .refs {
     font-size: 13px;
@@ -155,7 +147,7 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
     color: var(--text-muted);
   }
   .refs a:hover {
-    color: var(--primary);
+    color: var(--link);
     text-decoration: underline;
   }
   .what {
@@ -163,45 +155,47 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
     line-height: 22px;
   }
   .open {
-    font-size: 12px;
+    font-size: 13px;
     line-height: 22px;
     color: var(--text-muted);
   }
+  .decisions {
+    border-top: 1px solid var(--text);
+  }
   .decision {
     display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 18px;
-    background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 12px;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--outline);
   }
   .num {
-    align-self: flex-start;
-    font-size: 13px;
+    flex: none;
+    width: 52px;
+    font-size: 14px;
     font-weight: 500;
-    color: var(--primary);
+    line-height: 24px;
+    color: var(--link);
   }
   .num:hover {
     text-decoration: underline;
   }
   h4 {
-    margin: 0;
+    margin: 0 0 2px;
     font-size: 16px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 24px;
   }
   .decision p {
-    font-size: 15px;
-    line-height: 23px;
     color: var(--text-muted);
+    line-height: 24px;
+    max-width: 60ch;
   }
   .help {
+    margin-top: 14px;
     font-size: 14px;
     color: var(--text-muted);
   }
   .full {
-    margin-top: 48px;
     font-size: 15px;
   }
 
@@ -211,24 +205,16 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
       grid-template-areas:
         "ver date status"
         "title title title"
-        "body body body";
+        "text text text";
       column-gap: 14px;
       row-gap: 4px;
       padding: 18px 0;
     }
     .ver { grid-area: ver; }
-    .date { grid-area: date; line-height: 26px; }
+    .date { grid-area: date; }
     .status { grid-area: status; }
     .title { grid-area: title; }
-    .body { grid-area: body; }
-    .before {
-      flex-direction: column;
-      gap: 40px;
-      align-items: stretch;
-    }
-    .right {
-      width: 100%;
-    }
+    .text { grid-area: text; }
   }
   @media (max-width: 640px) {
     .item {
