@@ -1,0 +1,29 @@
+---
+import type { TerminalLine } from "../data";
+
+interface Props {
+  title: string;
+  lines: TerminalLine[];
+}
+const { title, lines } = Astro.props;
+---
+
+<div class="terminal">
+  <div class="terminal-bar">{title}</div>
+  <div class="terminal-body" role="region" aria-label={title} tabindex="0">
+    {
+      lines.map((l) =>
+        l.kind === "comment" ? (
+          <div class="terminal-comment">{l.text}</div>
+        ) : l.kind === "gap" ? (
+          <div class="terminal-gap" aria-hidden="true" />
+        ) : (
+          <div class="terminal-line">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <span>{l.text}</span>
+          </div>
+        ),
+      )
+    }
+  </div>
+</div>
