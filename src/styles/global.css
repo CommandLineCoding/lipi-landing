@@ -187,7 +187,6 @@ img {
   }
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -233,7 +232,6 @@ img {
   }
 }
 
-/* Status pills */
 .pill {
   display: inline-flex;
   padding: 4px 10px;
@@ -259,7 +257,6 @@ img {
   color: var(--primary);
 }
 
-/* Terminal blocks */
 .terminal {
   background: var(--camera-bg);
   border-radius: 14px;
@@ -305,13 +302,11 @@ img {
   height: 22px;
 }
 
-/* Phone mockups */
 .phone {
   width: 100%;
   height: auto;
 }
 
-/* Link inside running text */
 .text-link {
   color: var(--primary);
   font-weight: 500;
