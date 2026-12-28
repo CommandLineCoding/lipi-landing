@@ -19,7 +19,7 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
               <p class="text">{m.body}</p>
               <span class="date mono">{m.date}</span>
               <span class="status">
-                {m.status === "in-progress" && <span class="pill pill-warning">In progress</span>}
+                {m.status === "released" && <span class="pill pill-success">Released</span>}
                 {m.status === "next" && <span class="pill pill-primary">Next</span>}
               </span>
             </li>
@@ -28,7 +28,7 @@ import { milestones, remaining, decisions, issue, REPO } from "../data";
       </ol>
 
       <div>
-        <h3 class="sub">Left before v0.1.0, in this order</h3>
+        <h3 class="sub">Next up, in this order</h3>
         <ul class="items">
           {
             remaining.map((r) => (

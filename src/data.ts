@@ -2,6 +2,8 @@ export const REPO = "https://github.com/CommandLineCoding/lipi";
 export const ORG = "https://github.com/CommandLineCoding";
 
 export const issue = (n: number) => `${REPO}/issues/${n}`;
+export const LATEST_RELEASE = `${REPO}/releases/latest`;
+export const CHECK_DOWNLOAD = `${REPO}#checking-a-download`;
 
 export const navLinks = [
   { label: "How it works", href: "#how-it-works" },
@@ -93,7 +95,7 @@ export const goals = [
   {
     when: "v0.1.0",
     title: "Ship on F-Droid with reproducible builds",
-    body: "A signed APK, a reproducible build and F-Droid metadata are part of the first release.",
+    body: "The first release is out with a signed APK and a reproducible build. The F-Droid listing is next.",
   },
   {
     when: "v0.2.0",
@@ -112,7 +114,7 @@ export const goals = [
   },
 ];
 
-export type Status = "in-progress" | "next" | "";
+export type Status = "released" | "next" | "";
 
 export const milestones: {
   version: string;
@@ -126,7 +128,7 @@ export const milestones: {
     title: "Android app",
     body: "Scan, adjust, enhance and export on real phones, from a signed, reproducible build.",
     date: "Dec 2026",
-    status: "in-progress",
+    status: "released",
   },
   {
     version: "v0.2.0",
@@ -170,18 +172,16 @@ export const remaining: {
   text: string;
   state: "open" | "done" | "code merged";
 }[] = [
-  { refs: [{ n: 20, label: "#20" }, { n: 103, label: "#103" }], text: "Settle the two decisions on the right", state: "open" },
-  { refs: [{ n: 104, label: "#104" }], text: "Document view", state: "code merged" },
-  { refs: [{ n: 37, label: "#37" }], text: "Settings screen", state: "done" },
-  { refs: [{ n: 38, label: "#38" }, { n: 105, label: "#105" }], text: "Dark and light check, slider fix", state: "open" },
-  { refs: [{ n: 29, label: "#29" }, { n: 31, label: "#31" }], text: "Auto-capture and blur and low-light hints", state: "open" },
-  { refs: [{ n: 167, label: "#167" }, { n: 106, label: "#106" }], text: "App icon, export default fix", state: "open" },
+  { refs: [{ n: 44, label: "#44" }], text: "F-Droid submission", state: "open" },
+  { refs: [{ n: 46, label: "#46" }, { n: 48, label: "#48" }], text: "Text recognition pipeline and the evaluation of its error rates", state: "open" },
+  { refs: [{ n: 108, label: "#108" }], text: "Model pack format and signatures", state: "open" },
+  { refs: [{ n: 49, label: "#49" }], text: "Bengali and Hindi packs", state: "open" },
   {
-    refs: [{ n: 41, label: "#41" }, { n: 42, label: "#42" }, { n: 45, label: "#45" }, { n: 44, label: "#44" }],
-    text: "Dependency guard, reproducible builds, signed releases, F-Droid metadata",
+    refs: [{ n: 51, label: "#51" }, { n: 52, label: "#52" }, { n: 54, label: "#54" }, { n: 53, label: "#53" }],
+    text: "Searchable PDF, full-text search and background text recognition",
     state: "open",
   },
-  { refs: null, text: "Test on at least two phones, then a release candidate", state: "open" },
+  { refs: [{ n: 109, label: "#109" }, { n: 110, label: "#110" }], text: "Models screen and adding a model from a file", state: "open" },
 ];
 
 export const decisions = [
@@ -193,7 +193,7 @@ export const decisions = [
   {
     n: 103,
     title: "Keep original photos with each document",
-    body: "Changes the stored format, so it has to be settled before the first release.",
+    body: "Changes the stored format. Changing it after release needs a migration for every user's library.",
   },
 ];
 
@@ -205,7 +205,6 @@ export const ways = [
 ];
 
 export const firstIssues = [
-  { n: 167, title: "App icon from the logomark", labels: "android, design" },
   { n: 140, title: "Page numbers, headers and footers on export", labels: "export" },
   { n: 132, title: "Home-screen shortcuts and a Quick Settings tile", labels: "android" },
   { n: 120, title: "ID number validators: Aadhaar, PAN, IFSC, phone and email", labels: "ocr, privacy" },
@@ -239,5 +238,82 @@ export const footerColumns = [
       { label: "Discussions", href: `${REPO}/discussions` },
       { label: "Security policy", href: `${REPO}/security/policy` },
     ],
+  },
+];
+
+export const systemClients = [
+  {
+    title: "Android app",
+    stack: "Kotlin, Jetpack Compose, Material 3",
+    points: [
+      "CameraX: preview and capture",
+      "Room database: documents and pages",
+      "Screens follow the Figma design",
+    ],
+  },
+  {
+    title: "lipi-cli",
+    stack: "Linux command-line tool",
+    points: [
+      "detect, scan, pdf and bench commands",
+      "Used to develop and measure the pipeline without a phone",
+    ],
+  },
+];
+
+export const coreModules = [
+  "page detector",
+  "classical detector",
+  "corner smoother",
+  "perspective warp",
+  "deskew and rotate",
+  "enhance and filters",
+  "PDF writer",
+];
+
+export const modelPoints = [
+  "PageNet: 687K parameters, 256 x 256 input, returns four corners and the page orientation",
+  "Trained in PyTorch, checked in ONNX, converted to ncnn",
+  "Each model has a model card, a dataset card and its training script in models/ and ml/",
+];
+
+export type Where = "app" | "model" | "core";
+
+export const pipeline: { title: string; body: string; fn?: string; where: Where }[] = [
+  { title: "Preview frame", body: "CameraX passes a small frame to the core on every preview.", where: "app" },
+  {
+    title: "Find the corners",
+    body: "PageNet marks four corners. The classical detector is the fallback.",
+    fn: "lipi_detector_detect",
+    where: "model",
+  },
+  {
+    title: "Hold steady",
+    body: "The smoother stops the outline from jittering and says when the page is still.",
+    fn: "lipi_smoother_update",
+    where: "core",
+  },
+  {
+    title: "Capture and adjust",
+    body: "The full photo is taken, and you can drag the corners on the Adjust screen.",
+    where: "app",
+  },
+  {
+    title: "Flatten",
+    body: "The page is warped to its real shape, then straightened and turned upright.",
+    fn: "lipi_estimate_page_size, lipi_estimate_skew, lipi_rotate",
+    where: "core",
+  },
+  {
+    title: "Clean",
+    body: "Shadow removal, then the Auto, B&W, Gray or Color filter.",
+    fn: "lipi_enhance",
+    where: "core",
+  },
+  {
+    title: "Save as PDF",
+    body: "Pages go into Lipi's own PDF writer, or are saved as JPG.",
+    fn: "lipi_pdf_add_page_jpeg, lipi_pdf_finish",
+    where: "core",
   },
 ];
