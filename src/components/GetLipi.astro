@@ -1,34 +1,41 @@
 ---
 import Terminal from "./Terminal.astro";
-import { buildDemo, REPO } from "../data";
+import { buildDemo, LATEST_RELEASE, CHECK_DOWNLOAD } from "../data";
 ---
 
 <section class="section" id="get-lipi" aria-labelledby="get-title">
   <div class="wrap split">
     <div class="split-head">
-      <h2 class="h2" id="get-title">Try it today on Linux. The app comes next.</h2>
+      <h2 class="h2" id="get-title">Get Lipi on Android or Linux</h2>
     </div>
     <div class="cols">
       <article class="col">
         <div class="head">
           <span class="label">Android</span>
-          <span class="pill pill-warning">In development</span>
+          <span class="pill pill-success">v0.1.0, out now</span>
         </div>
         <h3>The app, v0.1.0</h3>
         <p>
-          Planned for December 2026. It will come as a signed APK, with an F-Droid
-          listing being prepared. Until then, developers can build it from android/
-          with Gradle.
+          A signed APK of about 14 MB. Open it on your phone and allow installs from
+          your browser or file manager when asked. The app asks for the camera only.
+          An F-Droid listing is being prepared.
         </p>
-        <a class="u" href={`${REPO}/releases`}>Watch releases on GitHub</a>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={LATEST_RELEASE}>Download the APK</a>
+        </div>
+        <a class="u" href={CHECK_DOWNLOAD}>How to check the download</a>
       </article>
       <article class="col">
         <div class="head">
           <span class="label">Linux</span>
-          <span class="pill pill-success">v0.0.1, out now</span>
+          <span class="pill pill-success">v0.1.0, out now</span>
         </div>
         <h3>Core library and lipi-cli</h3>
-        <p>You need CMake 3.20 or newer and a C++17 compiler.</p>
+        <p>
+          Download the x86_64 tarball from the{" "}
+          <a class="u" href={LATEST_RELEASE}>release page</a>, or build it from source.
+          Building needs CMake 3.20 or newer and a C++17 compiler.
+        </p>
         <Terminal title="build from source" lines={buildDemo} />
       </article>
     </div>
