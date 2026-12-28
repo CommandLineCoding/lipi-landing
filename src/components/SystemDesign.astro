@@ -1,0 +1,218 @@
+---
+import { systemClients, coreModules, modelPoints, pipeline } from "../data";
+
+const whereClass = { app: "pill-primary", model: "pill-warning", core: "pill-success" } as const;
+---
+
+<section class="section paper" id="system-design" aria-labelledby="system-title">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2 class="h2" id="system-title">System design</h2>
+      <p class="lede">
+        Lipi has three parts. The image pipeline is a C++ library behind a C API, so
+        the Android app and the command-line tool run the same code. The models run
+        through ncnn. Details are in docs/ARCHITECTURE.md.
+      </p>
+    </div>
+
+    <div class="body">
+      <div class="diagram">
+        <div class="clients">
+          {
+            systemClients.map((c) => (
+              <div class="box">
+                <h3>{c.title}</h3>
+                <p class="stack mono">{c.stack}</p>
+                {c.points.map((p) => <p class="point">{p}</p>)}
+              </div>
+            ))
+          }
+        </div>
+        <p class="link mono">
+          Android calls the core through JNI (lipi_jni.cpp). The CLI links it directly.
+          Both use the C API in core/include/lipi/lipi.h.
+        </p>
+        <div class="box">
+          <h3>Lipi core</h3>
+          <p class="stack mono">C++17, C API with opaque handles, no Android types</p>
+          <ul class="modules">
+            {coreModules.map((m) => <li class="mono">{m}</li>)}
+          </ul>
+        </div>
+        <p class="link mono">
+          Built in only with LIPI_WITH_NCNN. Without it, the classical detector still works.
+        </p>
+        <div class="box">
+          <h3>Models on ncnn</h3>
+          <p class="stack mono">BSD-3-Clause inference engine, built from source</p>
+          {modelPoints.map((p) => <p class="point">{p}</p>)}
+        </div>
+        <p class="planned">
+          <span class="pill pill-warning">planned</span>
+          <span>
+            Background OCR with WorkManager, full-text search in the database, and OCR
+            and layout models on ncnn (v0.2.0).
+          </span>
+        </p>
+      </div>
+
+      <div>
+        <h3 class="sub">One scan, from camera frame to PDF</h3>
+        <ol class="pipeline">
+          {
+            pipeline.map((s, i) => (
+              <li class="step">
+                <span class="n mono">{i + 1}</span>
+                <h4>{s.title}</h4>
+                <div class="text">
+                  <p>{s.body}</p>
+                  {s.fn && <p class="fn mono">{s.fn}</p>}
+                </div>
+                <span class={`pill ${whereClass[s.where]} where`}>{s.where}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .diagram {
+    display: flex;
+    flex-direction: column;
+  }
+  .clients {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 22px 20px;
+    background: var(--background);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+  .stack {
+    font-size: 12.5px;
+    line-height: 19px;
+    color: var(--text-muted);
+  }
+  .point {
+    font-size: 14.5px;
+    line-height: 21px;
+  }
+  .link {
+    margin: 10px 0;
+    padding: 4px 0 4px 26px;
+    position: relative;
+    font-size: 12.5px;
+    line-height: 19px;
+    color: var(--text-muted);
+  }
+  .link::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background: var(--text-muted);
+  }
+  .modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .modules li {
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+  .planned {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding-top: 16px;
+    font-size: 14px;
+    line-height: 21px;
+    color: var(--text-muted);
+  }
+  .sub {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .pipeline {
+    border-top: 1px solid var(--text);
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 20px 170px minmax(0, 1fr) 64px;
+    column-gap: 20px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--outline);
+  }
+  .n {
+    font-size: 13px;
+    line-height: 24px;
+    color: var(--link);
+  }
+  h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+  .text p {
+    font-size: 15px;
+    line-height: 23px;
+    color: var(--text-muted);
+  }
+  .text .fn {
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 19px;
+  }
+  .where {
+    line-height: 24px;
+  }
+  @media (max-width: 700px) {
+    .clients {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .step {
+      grid-template-columns: 20px minmax(0, 1fr) auto;
+      grid-template-areas:
+        "n title where"
+        ". text text";
+      row-gap: 4px;
+    }
+    .n { grid-area: n; }
+    h4 { grid-area: title; }
+    .where { grid-area: where; }
+    .text { grid-area: text; }
+    .planned {
+      flex-direction: column;
+      gap: 6px;
+    }
+  }
+</style>
